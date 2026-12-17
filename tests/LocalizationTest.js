@@ -1,10 +1,6 @@
-// Basic tests for localization helper
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
 const { pickLocale } = require('../src/middleware/Localization');
-describe('Localization', () => {
-  test('defaults to en', () => {
-    expect(pickLocale(null)).toBe('en');
-  });
-  test('prefers de when present', () => {
-    expect(pickLocale('de, en;q=0.9')).toBe('de');
-  });
-});
+
+test('defaults to en', () => assert.equal(pickLocale(null), 'en'));
+test('prefers de when present', () => assert.equal(pickLocale('de, en;q=0.9'), 'de'));

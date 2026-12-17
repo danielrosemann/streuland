@@ -1,0 +1,11 @@
+{
+  "name": "streuland-invite-mvp",
+  "private": true,
+  "description": "JS invite/sign-up MVP next to the Java plot plugin; no dependencies, Node built-ins only.",
+  "scripts": {
+    "test": "node --test tests/*.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

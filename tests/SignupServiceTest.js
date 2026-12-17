@@ -1,3 +1,6 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+process.env.JWT_SECRET = process.env.JWT_SECRET || 'test-secret';
 // Test MVP SignupService with injected in-memory repo
 const SignupService = require('../src/auth/SignupService');
 const InviteCode = require('../src/invitations/InviteCode');
@@ -29,6 +32,6 @@ test('SignupService signUpWithCode happy path', async () => {
   const svc = new SignupService(repo);
   // run signUpWithCode with code and password
   const res = await svc.signUpWithCode('TEST123', 'secret');
-  expect(res).toHaveProperty('token');
-  expect(res).toHaveProperty('hashedPassword');
+  assert.ok(res.token);
+  assert.ok(res.hashedPassword);
 });

@@ -16,7 +16,7 @@ Outstanding
 - Password-Hashing (salted SHA-256 MVP)
 - Frontend: Admin-Dashboard Invite UI; signup.html signup_de.html
 - Localization: Resource-basiertes i18n + Accept-Language Routing
-- Tests: SignUpFlowTest, JwtUtilTest
+- Tests: SignUpFlowTest, JwtUtilTest (JS: `npm test`, node:test, no deps; Java tests unverified here)
 
 Acceptance
 - End-to-End Invite-Flow funktioniert mit persistenten Codes, JWT-Auth und Admin-Verwaltung
@@ -44,7 +44,7 @@ Milestones
   - Frontend-Integ: signup.html, signup_de.html
   - Localization: resource-basiertes i18n, Accept-Language Routing
 - M4 – Stabilität & Tests (1–2 Wochen)
-  - Tests: SignUpFlowTest, JwtUtilTest
+  - Tests: SignUpFlowTest, JwtUtilTest (JS: `npm test`, node:test, no deps; Java tests unverified here)
   - End-to-End Invites-Flow Testabdeckung
   - Dokumentation & Localization-Tests
 
