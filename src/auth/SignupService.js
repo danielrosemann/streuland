@@ -19,7 +19,12 @@ class SignupService {
   async signUpWithCode(code, password) {
     const invite = await this.repo.find(code);
     if (!invite) throw new Error('InviteNotFound');
-    // naive: mark used and return a JWT for the user
+    const usable = typeof invite.canUse === 'function'
+      ? invite.canUse()
+      : !(invite.expiresAt && new Date(invite.expiresAt) < new Date())
+        && !(invite.maxUses != null && (invite.uses || 0) >= invite.maxUses);
+    if (!usable) throw new Error('InviteNotUsable');
+    // mark used and return a JWT for the user
     const nowHashed = hashPasswordPBKDF2(password, code);
     // update uses
     invite.uses = (invite.uses || 0) + 1;

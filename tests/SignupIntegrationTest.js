@@ -1,7 +1,9 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+process.env.JWT_SECRET = process.env.JWT_SECRET || 'test-secret';
 // Integration-like test for SignupService with in-memory repo
 const SignupService = require('../src/auth/SignupService');
 const InviteCode = require('../src/invitations/InviteCode');
-const InMemoryRepo = require('../tests/Placeholders');
 
 // Simple mock repo if placeholder exists, otherwise reuse in-memory implementation
 class SimpleRepo {
@@ -19,5 +21,5 @@ test('SignupService integration with in-memory repo', async () => {
   await repo.create(invite);
   const svc = new SignupService(repo);
   const res = await svc.signUpWithCode('INTEG1', 'pw123');
-  expect(res).toHaveProperty('token');
+  assert.ok(res.token);
 });
