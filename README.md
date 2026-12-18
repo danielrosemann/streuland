@@ -112,3 +112,30 @@ Siehe [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Für neue Releases ab dem 24.10.2026 gilt die MIT-Lizenz – siehe [LICENSE](LICENSE).
 Frühere Releases bleiben unter GNU GPLv3.
+
+## 5-minute quickstart
+
+```bash
+git clone https://github.com/danielrosemann/streuland.git
+cd streuland
+mvn package
+```
+Drop the built jar into a Paper 1.16.5 server `plugins/` folder and restart.
+Invite service tests: `npm test`.
+
+## Supported tools and platforms
+
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Minecraft](https://img.shields.io/badge/Minecraft-62B47A?style=flat-square&logo=minecraft&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+
+## Resources
+
+- [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+- [Code of conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md)
+- [Cheat sheet](cheat-sheet.md)
+
+## Star history
+
+[![Star History Chart](https://api.star-history.com/svg?repos=danielrosemann/streuland&type=Date)](https://star-history.com/#danielrosemann/streuland&Date)
