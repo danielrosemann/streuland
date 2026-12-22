@@ -63,6 +63,7 @@ import de.streuland.schematic.SchematicLoader;
 import de.streuland.storage.InvitationDatabaseMigration;
 import de.streuland.storage.SqlitePlotStorage;
 import de.streuland.storage.YamlPlotStorage;
+import de.streuland.telemetry.TelemetryProducer;
 import de.streuland.transaction.TransactionManager;
 import de.streuland.warp.CooldownManager;
 import de.streuland.warp.PortalManager;
@@ -137,6 +138,8 @@ public class StreulandPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        int online = getServer().getOnlinePlayers().size();
+        TelemetryProducer.serverStarted(online == 0 ? "0" : online < 10 ? "1-9" : online < 50 ? "10-49" : "50+");
 
         try {
             if (InvitationDatabaseMigration.migrate(getDataFolder().toPath().resolve("invite.sqlite"))) {
