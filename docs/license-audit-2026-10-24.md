@@ -1,107 +1,108 @@
-# Lizenz-Audit: Umstellung zukünftiger Releases auf MIT (Stand: 2026-10-24)
+# Licence Audit: Switching Future Releases to MIT (as of 2026-10-24)
 
-> Technische Bestandsaufnahme, keine Rechtsberatung.
+> Technical inventory, not legal advice.
 
-## 1. Ergebnis
+## 1. Result
 
-Der Repository-Eigentümer hat bestätigt, dass alle vier in der Git-Historie auftauchenden
-Autor-Einträge ihm zuzuordnen sind und keine Rechte Dritter an den Beiträgen bestehen.
-Auf dieser Grundlage sind die Repository-Lizenzangaben für **neue Releases ab dem
-24.10.2026** auf MIT umgestellt worden. Frühere Releases bleiben unter GNU GPLv3.
+The repository owner confirmed that all four author entries appearing in
+the git history are attributable to him and that no third-party rights
+exist in the contributions. On this basis the repository licence details
+were switched to MIT for **new releases from 2026-10-24**. Earlier
+releases remain under GNU GPLv3.
 
-Die Bestätigung ist eine Erklärung des Eigentümers, keine unabhängige Prüfung der
-Urheberschaft oder Rechtslage. Es wurde kein Release erstellt oder veröffentlicht.
+The confirmation is a statement by the owner, not an independent check of
+authorship or the legal situation. No release was created or published.
 
-Vor einem MIT-Release müssen die Verteilungslizenzen der gebündelten und transitiven
-Abhängigkeiten sowie die erforderlichen Lizenzhinweise im tatsächlich gebauten Artefakt
-noch verifiziert werden. Dies betrifft die Release-Compliance, nicht die Lizenzierung
-des eigenen Projektcodes.
+Before an MIT release, the distribution licences of bundled and transitive
+dependencies and the required licence notices in the actually built
+artefact still need verification. This concerns release compliance, not
+the licensing of the project's own code.
 
-## 2. Aktueller Lizenzstatus (Beleglage)
+## 2. Current licence status (evidence)
 
 - `LICENSE`: MIT License, Copyright (c) 2026 Daniel Rosemann.
-- `README.md` und `pom.xml`: MIT für neue Releases ab dem 24.10.2026; frühere Releases
-  bleiben GPLv3.
-- Im Repository sind keine Tags vorhanden. Die frühere GPL-Lizenzdatei bleibt in den
-  entsprechenden historischen Git-Ständen erhalten.
-- Commit `236fd54` („refactor: improve professionalism and update to GNU GPLv3"): bewusste GPL-3.0-Wahl.
-- Keine `COPYING`, kein `NOTICE`, keine `CLA.md`, kein DCO. `CONTRIBUTING.md` enthält **keine** Rechte- oder
-  Lizenzübertragungsklausel.
-- Keine SPDX-Identifier und keine Copyright-Header in den geprüften Quellen gefunden
-  (Stichprobe: `src/main/java/de/streuland/StreulandPlugin.java`, `src/main/resources/plugin.yml` — ohne Treffer).
-- `THIRD_PARTY_NOTICES.md` listet Dritthersteller-Komponenten und enthält bisher einen Hinweis auf
-  GPL-3.0-Pflichten. Den Hinweis vor einem künftigen MIT-Release auf die konkreten Abhängigkeiten
-  und die jeweilige Distribution abstimmen; historische GPL-Distributionen bleiben davon unberührt.
-- Kein Fork-Hinweis, keine Git-Submodule (`git submodule status` leer), kein `package.json` (JS-Dateien unter
-  `src/` ohne npm-Manifest — nur Maven ist relevant). `plugins/Streuland/` enthält nur generierte
-  `messages_*.yml`. Keine mitgelieferten Fonts/Binärdateien gefunden.
+- `README.md` and `pom.xml`: MIT for new releases from 2026-10-24; earlier
+  releases remain GPLv3.
+- No tags in the repository. The earlier GPL licence file remains in the
+  corresponding historical git states.
+- Commit `236fd54` ("refactor: improve professionalism and update to GNU GPLv3"): deliberate GPL-3.0 choice.
+- No `COPYING`, no `NOTICE`, no `CLA.md`, no DCO. `CONTRIBUTING.md` contains **no** rights or
+  licence transfer clause.
+- No SPDX identifiers and no copyright headers found in the sources checked
+  (sample: `src/main/java/de/streuland/StreulandPlugin.java`, `src/main/resources/plugin.yml` — no hits).
+- `THIRD_PARTY_NOTICES.md` lists third-party components and so far contains a note on
+  GPL-3.0 obligations. Align the note before a future MIT release with the concrete dependencies
+  and the respective distribution; historical GPL distributions remain unaffected.
+- No fork indication, no git submodules (`git submodule status` empty), no `package.json` (JS files under
+  `src/` without npm manifest — only Maven is relevant). `plugins/Streuland/` contains only generated
+  `messages_*.yml`. No shipped fonts/binary files found.
 
-## 3. Abhängigkeitsanalyse (aus `pom.xml`, ohne ausgeführte Builds — Angaben unbestätigt, Prüfhinweise)
+## 3. Dependency analysis (from `pom.xml`, without builds run — data unconfirmed, check notes)
 
-| Name | Version | Lizenz (Annahme, unbestätigt) | Typ | Verwendung | Quelle | Bewertung | Nächster Schritt |
+| Name | Version | Licence (assumption, unconfirmed) | Type | Use | Source | Assessment | Next step |
 |---|---|---|---|---|---|---|---|
-| paper-api | 1.16.5-R0.1-SNAPSHOT | GPL-3.0 (Upstream-Angabe prüfen) | direkt, `provided` | Laufzeit-Link gegen Paper-Server, nicht geshadet | pom.xml | bedingt | Upstream-Lizenz der exakten Version am Artefakt prüfen |
-| VaultAPI | 1.7 (com.github.MilkBowl via JitPack) | ungeklärt (LGPL-Variante vermutet, unbestätigt) | direkt, `provided` | Economy-Integration zur Laufzeit | pom.xml | ungeklärt | Lizenz der Version 1.7 aus Quelle/SPDX bestätigen |
-| snakeyaml | 1.33 | Apache-2.0 (unbestätigt) | direkt, compile → Shade-Kandidat | Config-YAML, wird in Jar eingebettet | pom.xml | unproblematisch (zu bestätigen) | Artefakt-Lizenz prüfen |
-| gson | 2.10.1 | Apache-2.0 (unbestätigt) | direkt, compile → Shade-Kandidat | JSON, wird in Jar eingebettet | pom.xml | unproblematisch (zu bestätigen) | Artefakt-Lizenz prüfen |
-| Java-WebSocket | 1.5.6 | MIT (unbestätigt) | direkt, compile → Shade-Kandidat | Dashboard-Realtime, wird in Jar eingebettet | pom.xml | unproblematisch (zu bestätigen) | Artefakt-Lizenz prüfen |
-| sqlite-jdbc | 3.46.0.0 | Apache-2.0 (unbestätigt) | direkt, compile → Shade-Kandidat | SQLite-Persistenz, wird in Jar eingebettet | pom.xml | unproblematisch (zu bestätigen) | Artefakt-Lizenz prüfen, native Libs beachten |
-| junit-jupiter | 5.10.2 | EPL-2.0 (unbestätigt) | Test (`test`-Scope) | Tests, nicht distribuiert | pom.xml | unproblematisch | keine Maßnahme, bei Distribution ausschließen |
-| mockito-core | 5.11.0 | MIT (unbestätigt) | Test | Tests, nicht distribuiert | pom.xml | unproblematisch | keine Maßnahme |
-| MockBukkit-v1.16 | 1.5.2 | ungeklärt (MIT vermutet, unbestätigt) | Test | Tests, nicht distribuiert | pom.xml | ungeklärt | Lizenz bestätigen (folgt Bukkit-GPL-Herkunft?) |
-| fastutil | 8.5.12 | Apache-2.0 (unbestätigt) | Test | Tests, nicht distribuiert | pom.xml | unproblematisch | keine Maßnahme |
-| WorldGuard | keine Version in pom | ungeklärt | optional/laufzeit (README: Soft-Dependency) | Kompatibilitäts-Hooks | README.md | ungeklärt | klären, ob gebündelt oder nur referenziert |
+| paper-api | 1.16.5-R0.1-SNAPSHOT | GPL-3.0 (check upstream statement) | direct, `provided` | runtime link against Paper server, not shaded | pom.xml | conditional | check upstream licence of exact version on the artefact |
+| VaultAPI | 1.7 (com.github.MilkBowl via JitPack) | unresolved (LGPL variant suspected, unconfirmed) | direct, `provided` | economy integration at runtime | pom.xml | unresolved | confirm licence of version 1.7 from source/SPDX |
+| snakeyaml | 1.33 | Apache-2.0 (unconfirmed) | direct, compile → shade candidate | config YAML, embedded in jar | pom.xml | unproblematic (to confirm) | check artefact licence |
+| gson | 2.10.1 | Apache-2.0 (unconfirmed) | direct, compile → shade candidate | JSON, embedded in jar | pom.xml | unproblematic (to confirm) | check artefact licence |
+| Java-WebSocket | 1.5.6 | MIT (unconfirmed) | direct, compile → shade candidate | dashboard realtime, embedded in jar | pom.xml | unproblematic (to confirm) | check artefact licence |
+| sqlite-jdbc | 3.46.0.0 | Apache-2.0 (unconfirmed) | direct, compile → shade candidate | SQLite persistence, embedded in jar | pom.xml | unproblematic (to confirm) | check artefact licence, note native libs |
+| junit-jupiter | 5.10.2 | EPL-2.0 (unconfirmed) | test (`test` scope) | tests, not distributed | pom.xml | unproblematic | no action, exclude from distribution |
+| mockito-core | 5.11.0 | MIT (unconfirmed) | test | tests, not distributed | pom.xml | unproblematic | no action |
+| MockBukkit-v1.16 | 1.5.2 | unresolved (MIT suspected, unconfirmed) | test | tests, not distributed | pom.xml | unresolved | confirm licence (follows Bukkit GPL origin?) |
+| fastutil | 8.5.12 | Apache-2.0 (unconfirmed) | test | tests, not distributed | pom.xml | unproblematic | no action |
+| WorldGuard | no version in pom | unresolved | optional/runtime (README: soft dependency) | compatibility hooks | README.md | unresolved | clarify whether bundled or only referenced |
 
-Hinweise:
-- `maven-shade-plugin 3.5.1` ohne sichtbare Relocations: Compile-Dependencies werden ins verteilte Jar
-  **eingebettet** — für den Lizenzreport und Copyleft-Pflichten relevant, aber kein eigenständiger
-  MIT-Blocker für eigenen Code (keine Abhängigkeit wurde entfernt oder ersetzt).
-- Paper-API ist `provided` (nicht eingebettet), das Plugin läuft aber als Derivat auf GPL-lizenzierter
-  Plattform: Eine MIT-Lizenzierung eigenen Codes ist rechtlich etwas anderes als die GPL-Pflichten der
-  **kombinierten Distribution** — vor einem MIT-Release rechtlich klären.
-- Keine GPL/AGPL in Compile-Scope gefunden; alle Copyleft-Hinweise oben sind Verwendungs-, keine
-  Beweis-Aussagen.
+Notes:
+- `maven-shade-plugin 3.5.1` without visible relocations: compile dependencies are **embedded**
+  in the distributed jar — relevant for the licence report and copyleft obligations, but no standalone
+  MIT blocker for own code (no dependency was removed or replaced).
+- Paper API is `provided` (not embedded), but the plugin runs as a derivative on a GPL-licensed
+  platform: MIT licensing of own code is legally different from the GPL obligations of the
+  **combined distribution** — clarify legally before an MIT release.
+- No GPL/AGPL found in compile scope; all copyleft notes above are usage statements, not
+  proof statements.
 
-## 4. Contributor- und Rechteanalyse
+## 4. Contributor and rights analysis
 
-Git-Metadaten enthalten vier Autor-Kombinationen, darunter `DaaanielTV`, `Daniel Rosemann`
-und `Daniel`. Der Eigentümer hat ausdrücklich bestätigt, dass alle vier Einträge ihm
-zuzuordnen sind und keine Rechte von Arbeitgebern, Auftraggebern oder sonstigen Dritten
-an den Beiträgen bestehen. Die Commit-Historie allein belegt diese Angaben nicht.
+Git metadata contains four author combinations, including `DaaanielTV`, `Daniel Rosemann`
+and `Daniel`. The owner expressly confirmed that all four entries are attributable to him
+and that no rights of employers, clients or other third parties exist in the contributions.
+Commit history alone does not prove these statements.
 
-## 5. Geänderte Dateien
+## 5. Changed files
 
-- `LICENSE`: MIT-Text mit Copyright-Jahr 2026.
-- `README.md`: Geltungsbeginn für neue Releases und Fortgeltung für frühere Releases klargestellt.
-- `pom.xml`: Maven-Lizenzmetadaten auf MIT gesetzt.
-- `docs/license-audit-2026-10-24.md`: Befund und offene Release-Prüfungen aktualisiert.
-- Keine Änderungen an Anwendungslogik oder Abhängigkeiten.
+- `LICENSE`: MIT text with copyright year 2026.
+- `README.md`: effective date for new releases and continued validity for earlier releases clarified.
+- `pom.xml`: Maven licence metadata set to MIT.
+- `docs/license-audit-2026-10-24.md`: findings and open release checks updated.
+- No changes to application logic or dependencies.
 
-## 6. Noch erforderliche Maßnahmen (Priorität)
+## 6. Still required measures (priority)
 
-1. **Vor dem ersten MIT-Release:** Lizenzen aller exakten Abhängigkeitsversionen und Transitives anhand
-   der Quellartefakte/offiziellen Angaben verifizieren; das finale Shade-Artefakt prüfen und nötige
-   Drittanbieter-Lizenztexte/-Hinweise beilegen.
-2. **WorldGuard/MockBukkit:** weiterhin klären, ob sie gebündelt oder nur referenziert werden; die
-   Lizenz der Testabhängigkeit MockBukkit verifizieren.
-3. **Frühere Releases:** bei einer konkreten Veröffentlichung sicherstellen, dass deren GPLv3-Lizenz
-   und zugehörige Pflichten für das jeweilige Artefakt erhalten bleiben.
+1. **Before the first MIT release:** verify licences of all exact dependency versions and transitives
+   against source artefacts/official statements; check the final shade artefact and attach necessary
+   third-party licence texts/notices.
+2. **WorldGuard/MockBukkit:** continue clarifying whether bundled or only referenced; verify the
+   licence of test dependency MockBukkit.
+3. **Earlier releases:** for a concrete publication ensure their GPLv3 licence
+   and associated obligations for the respective artefact remain.
 
-## 7. Validierung
+## 7. Validation
 
 - `git status --short`, `git log`, `git remote -v`,
-  `git tag -l` (keine Tags), `git submodule status` (leer): durchgeführt, lesend.
-- `LICENSE` (vorher GPL-3.0-Volltext, anschließend MIT), `README.md` (Lizenzabschnitt), `CONTRIBUTING.md` (keine
-  Rechteklausel), `THIRD_PARTY_NOTICES.md`, `pom.xml` (Dependencies + Shade ohne Relocations),
-  `src/main/resources/plugin.yml`, Stichprobe Quellen-Header: durchgeführt, lesend.
-`git diff --check` bestanden; die Maven-POM wurde mit dem XML-Parser validiert und die
-MIT-Metadaten wurden geprüft. Maven ist in der Umgebung nicht installiert, daher wurde
-`mvn validate` nicht ausgeführt. Keine Anwendungslogik geändert. Abhängigkeiten wurden
-nicht heruntergeladen und der Shade-Artefakt-Lizenzreport ist noch offen.
+  `git tag -l` (no tags), `git submodule status` (empty): done, read-only.
+- `LICENSE` (before GPL-3.0 full text, then MIT), `README.md` (licence section), `CONTRIBUTING.md` (no
+  rights clause), `THIRD_PARTY_NOTICES.md`, `pom.xml` (dependencies + shade without relocations),
+  `src/main/resources/plugin.yml`, sample source headers: done, read-only.
+`git diff --check` passed; the Maven POM was validated with the XML parser and the
+MIT metadata checked. Maven is not installed in the environment, so
+`mvn validate` was not run. No application logic changed. Dependencies were
+not downloaded and the shade artefact licence report is still open.
 
-## Release-Empfehlung
+## Release recommendation
 
-Die Repository-Metadaten sind auf MIT für neue Releases ab dem 24.10.2026 gesetzt. Vor
-einem tatsächlichen MIT-Release bleiben die in §6 genannten Abhängigkeits- und
-Artefaktprüfungen erforderlich. Dieses Audit stellt keine Rechtsberatung oder Garantie
-der Lizenzkompatibilität des Gesamtartefakts dar.
+Repository metadata is set to MIT for new releases from 2026-10-24. Before
+an actual MIT release the dependency and artefact checks named in §6 remain
+required. This audit is not legal advice or a guarantee of licence
+compatibility of the overall artefact.
