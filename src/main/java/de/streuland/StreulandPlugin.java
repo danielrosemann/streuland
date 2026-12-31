@@ -435,6 +435,9 @@ public class StreulandPlugin extends JavaPlugin {
             configuredStorageAdapter = sqliteStorage;
             return;
         }
+        if (!"yaml".equals(type)) {
+            throw new IllegalStateException("Unknown storage.type '" + type + "'. Expected 'yaml' or 'sqlite'.");
+        }
         configuredStorageAdapter = new YamlPlotStorage(dataPath.resolve(getConfig().getString("storage.data-folder", "plots")));
     }
 
