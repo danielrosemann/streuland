@@ -112,3 +112,8 @@ Siehe [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Für neue Releases ab dem 24.10.2026 gilt die MIT-Lizenz – siehe [LICENSE](LICENSE).
 Frühere Releases bleiben unter GNU GPLv3.
+
+---
+
+Built by Daniel Rosemann near Frankfurt. Issues and PRs welcome.
+Voluntary support only, no SLAs. — Daniel
